@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Fitness Tracker</h1>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-section="calories">Calories</button>
+                <button class="tab-btn" data-section="steps">Steps</button>
+                <button class="tab-btn" data-section="protein">Protein</button>
+                <button class="tab-btn" data-section="progress">Progress</button>
+                <button class="tab-btn" data-section="workouts">Workouts</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Date Selector -->
+        <div class="date-selector">
+            <label for="date-input">Select Date:</label>
+            <input type="date" id="date-input" value="">
+            <button id="today-btn">Today</button>
+        </div>
+
+        <!-- Calories Tracker Section -->
+        <section id="calories" class="section active">
+            <div class="card">
+                <h2>Calories Tracker</h2>
+                <div class="daily-summary">
+                    <div class="summary-item">
+                        <span class="label">Today's Total:</span>
+                        <span class="value" id="calories-total">0</span>
+                        <span class="unit">kcal</span>
+                    </div>
+                    <div class="summary-item goal-item">
+                        <span class="label">Daily Goal:</span>
+                        <span class="value" id="calories-goal">2000</span>
+                        <span class="unit">kcal</span>
+                        <button class="goal-edit-btn" id="calories-goal-edit" aria-label="Edit calorie goal">✏️</button>
+                        <input type="number" id="calories-goal-input" class="goal-input" min="1" step="1" style="display: none;">
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="calories-progress"></div>
+                    </div>
+                </div>
+                
+                <div class="input-section">
+                    <h3>Add Food Entry</h3>
+                    <form id="calories-form">
+                        <div class="form-group">
+                            <label for="food-name">Food Name:</label>
+                            <input type="text" id="food-name" placeholder="e.g., Chicken Breast" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="food-calories">Calories:</label>
+                            <input type="number" id="food-calories" placeholder="250" min="0" step="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Entry</button>
+                    </form>
+                </div>
+
+                <div class="history-section">
+                    <h3>Today's Entries</h3>
+                    <div id="calories-entries" class="entries-list">
+                        <p class="empty-state">No entries yet. Add your first meal!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Steps Section -->
+        <section id="steps" class="section">
+            <div class="card">
+                <h2>Daily Steps</h2>
+                <div class="daily-summary">
+                    <div class="summary-item large">
+                        <span class="value" id="steps-count">0</span>
+                        <span class="unit">steps</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Daily Goal:</span>
+                        <span class="value" id="steps-goal">10000</span>
+                        <span class="unit">steps</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="steps-progress"></div>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <h3>Update Steps</h3>
+                    <form id="steps-form">
+                        <div class="form-group">
+                            <label for="steps-input">Number of Steps:</label>
+                            <input type="number" id="steps-input" placeholder="5000" min="0" step="1" required>
+                        </div>
+                        <div class="quick-add-buttons">
+                            <button type="button" class="btn btn-secondary" data-add="1000">+1K</button>
+                            <button type="button" class="btn btn-secondary" data-add="2500">+2.5K</button>
+                            <button type="button" class="btn btn-secondary" data-add="5000">+5K</button>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Steps</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Protein Intake Section -->
+        <section id="protein" class="section">
+            <div class="card">
+                <h2>Protein Intake</h2>
+                <div class="daily-summary">
+                    <div class="summary-item">
+                        <span class="label">Today's Total:</span>
+                        <span class="value" id="protein-total">0</span>
+                        <span class="unit">g</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Daily Goal:</span>
+                        <span class="value" id="protein-goal">150</span>
+                        <span class="unit">g</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="protein-progress"></div>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <h3>Add Protein</h3>
+                    <form id="protein-form">
+                        <div class="form-group">
+                            <label for="protein-source">Source:</label>
+                            <input type="text" id="protein-source" placeholder="e.g., Protein Shake" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="protein-amount">Protein (grams):</label>
+                            <input type="number" id="protein-amount" placeholder="30" min="0" step="0.1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Protein</button>
+                    </form>
+                </div>
+
+                <div class="history-section">
+                    <h3>Today's Entries</h3>
+                    <div id="protein-entries" class="entries-list">
+                        <p class="empty-state">No entries yet. Add your first protein source!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bulk/Cut Progress Section -->
+        <section id="progress" class="section">
+            <div class="card">
+                <h2>Bulk/Cut Progress</h2>
+                
+                <div class="input-section">
+                    <h3>Add Progress Entry</h3>
+                    <form id="progress-form">
+                        <div class="form-group">
+                            <label for="progress-weight">Weight (kg):</label>
+                            <input type="number" id="progress-weight" placeholder="75.5" min="0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="progress-bodyfat">Body Fat %:</label>
+                            <input type="number" id="progress-bodyfat" placeholder="15.0" min="0" max="100" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="progress-notes">Notes (optional):</label>
+                            <textarea id="progress-notes" placeholder="e.g., Feeling strong, good energy" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Entry</button>
+                    </form>
+                </div>
+
+                <div class="history-section">
+                    <h3>Progress History</h3>
+                    <div id="progress-entries" class="progress-list">
+                        <p class="empty-state">No entries yet. Start tracking your progress!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workout Progress Section -->
+        <section id="workouts" class="section">
+            <div class="card">
+                <h2>Workout Progress</h2>
+                
+                <div class="input-section">
+                    <h3>Add Workout</h3>
+                    <form id="workout-form">
+                        <div class="form-group">
+                            <label for="exercise-name">Exercise Name:</label>
+                            <input type="text" id="exercise-name" placeholder="e.g., Bench Press" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="exercise-sets">Sets:</label>
+                                <input type="number" id="exercise-sets" placeholder="3" min="1" step="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="exercise-reps">Reps:</label>
+                                <input type="number" id="exercise-reps" placeholder="10" min="1" step="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="exercise-weight">Weight (kg):</label>
+                                <input type="number" id="exercise-weight" placeholder="80" min="0" step="0.5" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Exercise</button>
+                    </form>
+                </div>
+
+                <div class="history-section">
+                    <h3>Today's Workout</h3>
+                    <div id="workout-entries" class="workout-list">
+                        <p class="empty-state">No exercises logged yet. Add your first exercise!</p>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>Exercise History</h3>
+                    <div id="exercise-history" class="exercise-history">
+                        <p class="empty-state">Complete workouts to see your progress here!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Fitness Tracker. Track your fitness journey!</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
